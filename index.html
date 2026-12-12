@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GolZone | Fútbol en vivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="fondo-fx">
+    <span class="orbe o1"></span>
+    <span class="orbe o2"></span>
+    <div class="rejilla"></div>
+  </div>
+
+  <header class="barra">
+    <div class="logo">⚽ GOL<span>ZONE</span></div>
+    <nav class="menu" id="menu">
+      <button class="menu-btn activo" data-seccion="inicio">Inicio</button>
+      <button class="menu-btn" data-seccion="envivo">En vivo</button>
+      <button class="menu-btn" data-seccion="calendario">Calendario</button>
+      <button class="menu-btn" data-seccion="tablas">Tablas</button>
+      <button class="menu-btn" data-seccion="noticias">Noticias</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- INICIO: JUEGO DE PENALES -->
+    <section id="inicio" class="seccion visible">
+      <div class="hero-titulo">
+        <span class="chip">PENALES · MODO ARCADE</span>
+        <h1>Mete un gol para <em>entrar</em></h1>
+        <p>Vence al arquero y desbloquea toda la plataforma.</p>
+      </div>
+
+      <div class="juego-caja">
+        <div class="marcador-juego">
+          <div>GOLES <b id="j-goles">0</b></div>
+          <div>TIROS <b id="j-tiros">0</b></div>
+          <div>ATAJADAS <b id="j-atajadas">0</b></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="juego" width="800" height="450"></canvas>
+          <div id="j-mensaje" class="j-mensaje"></div>
+        </div>
+        <p class="pista">Toca o haz clic dentro del arco para patear. Apunta a las esquinas.</p>
+        <button id="btn-saltar" class="btn-fantasma">Saltar juego →</button>
+      </div>
+
+      <div id="opciones" class="opciones oculto">
+        <button class="opcion" data-ir="envivo">
+          <span class="op-icono">🔴</span>
+          <strong>En vivo</strong>
+          <small>Marcadores y minuto a minuto</small>
+        </button>
+        <button class="opcion" data-ir="calendario">
+          <span class="op-icono">📅</span>
+          <strong>Calendario</strong>
+          <small>Partidos de ayer, hoy y mañana</small>
+        </button>
+        <button class="opcion" data-ir="tablas">
+          <span class="op-icono">🏆</span>
+          <strong>Tablas</strong>
+          <small>Posiciones, goleadores y asistencias</small>
+        </button>
+        <button class="opcion" data-ir="noticias">
+          <span class="op-icono">📰</span>
+          <strong>Noticias</strong>
+          <small>Perú, mundo y fichajes</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- EN VIVO -->
+    <section id="envivo" class="seccion">
+      <div class="titulo-fila">
+        <h2 class="titulo-seccion">Partidos en vivo</h2>
+        <button id="btn-actualizar" class="btn-accion">Actualizar</button>
+      </div>
+      <div class="filtros">
+        <input id="buscar-live" class="campo" type="search" placeholder="Buscar equipo, liga o país...">
+      </div>
+      <div id="estado-envivo" class="estado"></div>
+      <div id="lista-envivo" class="lista-partidos"></div>
+    </section>
+
+    <!-- CALENDARIO -->
+    <section id="calendario" class="seccion">
+      <h2 class="titulo-seccion">Calendario</h2>
+      <div class="filtros">
+        <button id="cal-ayer" class="btn-fantasma">‹ Ayer</button>
+        <button id="cal-hoy" class="btn-fantasma">Hoy</button>
+        <button id="cal-manana" class="btn-fantasma">Mañana ›</button>
+        <input id="cal-fecha" class="campo" type="date">
+        <select id="cal-liga" class="campo"><option value="">Todas las competiciones</option></select>
+        <input id="cal-equipo" class="campo" type="search" placeholder="Buscar equipo...">
+      </div>
+      <div id="estado-cal" class="estado"></div>
+      <div id="lista-cal" class="lista-partidos"></div>
+    </section>
+
+    <!-- TABLAS -->
+    <section id="tablas" class="seccion">
+      <h2 class="titulo-seccion">Tablas y estadísticas</h2>
+      <div class="filtros">
+        <select id="sel-liga" class="campo">
+          <option value="281">🇵🇪 Liga 1 (Perú)</option>
+          <option value="39">🏴 Premier League</option>
+          <option value="140">🇪🇸 LaLiga</option>
+          <option value="135">🇮🇹 Serie A</option>
+          <option value="78">🇩🇪 Bundesliga</option>
+          <option value="61">🇫🇷 Ligue 1</option>
+          <option value="13">🏆 Copa Libertadores</option>
+          <option value="11">🏆 Copa Sudamericana</option>
+        </select>
+        <select id="sel-temp" class="campo">
+          <option value="2026">Temporada 2026</option>
+          <option value="2025">Temporada 2025</option>
+          <option value="2024" selected>Temporada 2024</option>
+          <option value="2023">Temporada 2023</option>
+          <option value="2022">Temporada 2022</option>
+        </select>
+      </div>
+      <div class="pestanas" id="pestanas-tabla">
+        <button class="pestana activa" data-modo="posiciones">Posiciones</button>
+        <button class="pestana" data-modo="goleadores">Goleadores</button>
+        <button class="pestana" data-modo="asistencias">Asistencias</button>
+      </div>
+      <div id="estado-tablas" class="estado"></div>
+      <div id="cont-tablas"></div>
+    </section>
+
+    <!-- NOTICIAS -->
+    <section id="noticias" class="seccion">
+      <h2 class="titulo-seccion">Noticias de fútbol</h2>
+      <div class="pestanas" id="pestanas-noticias">
+        <button class="pestana activa" data-q="fútbol peruano Liga 1">🇵🇪 Perú</button>
+        <button class="pestana" data-q="fútbol internacional">🌍 Internacional</button>
+        <button class="pestana" data-q="fichajes fútbol mercado de pases">🔁 Fichajes</button>
+        <button class="pestana" data-q="Copa Libertadores Sudamericana">🏆 Copas</button>
+        <button class="pestana" data-q="selección peruana">🌎 Selecciones</button>
+      </div>
+      <div id="estado-noticias" class="estado"></div>
+      <div id="lista-noticias" class="lista-noticias"></div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    Datos deportivos: API-Football · Noticias: Google News (cada noticia enlaza a su fuente original)
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
