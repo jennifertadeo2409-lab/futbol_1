@@ -31,12 +31,9 @@ document.querySelectorAll("[data-ir]").forEach((b) =>
 // =====================================================
 // API-FOOTBALL
 // =====================================================
-const API_URL = "https://v3.football.api-sports.io";
+const API_URL = "https://gol-zone-api.jennifertadeo2409.workers.dev";
 
 async function pedirApi(ruta, ttl = 0) {
-  if (typeof API_KEY === "undefined" || !API_KEY || API_KEY.includes("PEGA")) {
-    throw new Error("Falta tu clave en config.js");
-  }
   const clave = "api:" + ruta;
   if (ttl) {
     try {
@@ -44,7 +41,7 @@ async function pedirApi(ruta, ttl = 0) {
       if (guardado && Date.now() - guardado.t < ttl) return guardado.d;
     } catch (e) {}
   }
-  const respuesta = await fetch(API_URL + ruta, { headers: { "x-apisports-key": API_KEY } });
+  const respuesta = await fetch(API_URL + ruta);
   if (!respuesta.ok) throw new Error("Error de conexión: " + respuesta.status);
   const datos = await respuesta.json();
   if (datos.errors && Object.keys(datos.errors).length > 0) {
