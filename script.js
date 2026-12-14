@@ -29,7 +29,7 @@ document.querySelectorAll("[data-ir]").forEach((b) =>
 );
 
 // =====================================================
-// API-FOOTBALL
+// API-FOOTBALL (a través del Worker de Cloudflare)
 // =====================================================
 const API_URL = "https://gol-zone-api.jennifertadeo2409.workers.dev";
 
@@ -642,7 +642,7 @@ function dibujarBalon() {
   ctx.restore();
 }
 
-function dibujarPuntería() {
+function dibujarPunteria() {
   if (estadoJ !== "idle" || !mouse) return;
   ctx.save();
   ctx.strokeStyle = "#00d4ff";
@@ -666,7 +666,7 @@ function dibujar() {
   dibujarArquero();
   dibujarPalos();
   dibujarBalon();
-  dibujarPuntería();
+  dibujarPunteria();
 }
 
 // ----- Controles -----
